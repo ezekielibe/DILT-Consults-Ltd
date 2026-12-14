@@ -119,6 +119,10 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); }
 .boxup-heading { text-align: center; margin-bottom: 3rem; }
 .boxup-features .mini { background: #06152b; border-color: #06152b; color: #fff; }
 .boxup-features .card__icon { background: var(--brand); color: #fff; border-radius: 50%; }
+.icon { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.card__icon, .panel__art { color: var(--brand-2); }
+.panel__art .icon { width: 80px; height: 80px; stroke-width: 1.3; }
+.scene__icon .icon { width: 42px; height: 42px; }
 .boxup-service-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem; }
 .card, .mini, .kpi, .panel, .form, .case { border-radius: 8px; box-shadow: none; backdrop-filter: none; }
 .card::before, .mini::before, .kpi::before { display: none; }
