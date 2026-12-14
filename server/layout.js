@@ -30,7 +30,7 @@ function header(currentPath) {
     <div class="container nav__inner">
       <a href="/" class="logo" aria-label="DILT Consults Ltd home"><svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#1b3a9c"/></linearGradient></defs><path fill="url(#lg)" fill-rule="evenodd" d="M8 6H30C47 6 58 17 58 32S47 58 30 58H8Z M21 19V45H30C39 45 45 40 45 32S39 19 30 19Z"/><path d="M27 40L33 33L37 37L43 28" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="28" r="3.6" fill="#22d3ee"/></svg><span class="logo__text">DILT <small>Consults Ltd</small></span></a>
       <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
-      <nav class="nav__links" id="navLinks" aria-label="Main">${menus}
+      <nav class="nav__links" id="navLinks" aria-label="Main"><a href="/"${currentPath === '/' ? ' aria-current="page"' : ''}>Home</a>${menus}
         <a href="/#contact" class="btn btn--small">Get in touch</a>
       </nav>
     </div>
@@ -52,7 +52,7 @@ function footer() {
         <a href="mailto:hello@diltconsults.com">hello@diltconsults.com</a>
       </div>${GROUPS.map(col).join('')}
     </div>
-    <div class="container footer__base">&copy; <span id="year"></span> DILT Consults Ltd. All rights reserved.</div>
+    <div class="container footer__base"><span>&copy; <span id="year"></span> DILT Consults Ltd. All rights reserved.</span><span>Designed by <a href="https://htmlcodex.com">HTML Codex</a></span></div>
   </footer>
 
   <a href="https://wa.me/2348036614100?text=Hello%20DILT%20Consults%2C%20I%27d%20like%20to%20make%20an%20enquiry." class="fab fab--wa" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
@@ -75,9 +75,10 @@ function head(title, description) {
   <meta property="og:title" content="${title} | DILT Consults Ltd">
   <meta property="og:description" content="${description}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Josefin+Sans:wght@600;700&family=Lora:ital@1&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="/logo-mark.svg">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/boxup-theme.css">
 </head>`;
 }
 
