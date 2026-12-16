@@ -18,6 +18,11 @@ const SERVICES = [
   'Technology Consulting, Licensing and Implementation',
   'Not sure yet'
 ];
+const ENQUIRY_OPTIONS = {
+  companySize: ['1-10', '11-50', '51-250', '251-1000', '1000+'],
+  budget: ['Not yet decided', 'Under NGN 1 million', 'NGN 1-5 million', 'NGN 5-10 million', 'Over NGN 10 million'],
+  timeline: ['As soon as possible', 'Within 3 months', '3-6 months', 'More than 6 months', 'Not yet decided']
+};
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Azure front end sets X-Forwarded-For
@@ -67,15 +72,16 @@ function notify(entry) {
 async function readAll() {
   try {
     return JSON.parse(await fs.readFile(DATA_FILE, 'utf8'));
-  } catch {
-    return [];
+  } catch (err) {
+    if (err.code === 'ENOENT') return [];
+    throw err;
   }
 }
 
 app.get('/api/services', (req, res) => res.json(SERVICES));
 
 app.post('/api/enquiries', rateLimit, async (req, res) => {
-  const { name, email, company, service, message, website } = req.body || {};
+  const { name, email, company, service, message, website, companySize, budget, timeline } = req.body || {};
   if (website) return res.status(201).json({ ok: true }); // honeypot
 
   const clean = v => (typeof v === 'string' ? v.trim() : '');
@@ -84,7 +90,10 @@ app.post('/api/enquiries', rateLimit, async (req, res) => {
     email: clean(email),
     company: clean(company),
     service: clean(service),
-    message: clean(message)
+    message: clean(message),
+    companySize: clean(companySize),
+    budget: clean(budget),
+    timeline: clean(timeline)
   };
 
   const errors = {};
@@ -93,6 +102,10 @@ app.post('/api/enquiries', rateLimit, async (req, res) => {
   if (entry.company.length > 150) errors.company = 'Company name is too long.';
   if (!SERVICES.includes(entry.service)) errors.service = 'Choose a service.';
   if (entry.message.length < 10 || entry.message.length > 2000) errors.message = 'Message must be 10-2000 characters.';
+  for (const [field, options] of Object.entries(ENQUIRY_OPTIONS)) {
+    if ((req.body[field] !== undefined && typeof req.body[field] !== 'string') ||
+        (entry[field] && !options.includes(entry[field]))) errors[field] = 'Choose a valid option.';
+  }
   if (Object.keys(errors).length) return res.status(400).json({ errors });
 
   try {

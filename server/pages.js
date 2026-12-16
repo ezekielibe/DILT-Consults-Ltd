@@ -130,7 +130,7 @@ const PAGES = [
         ['&#128274;', 'Trust and Integrity', 'Deliver transparent advice, protect client information, and promote responsible technology adoption.'],
         ['&#9881;', 'Practical Excellence', 'Turn ideas and strategies into reliable, scalable, and maintainable solutions.'],
         ['&#128260;', 'Continuous Improvement', 'Help clients and the company learn, adapt, and improve as technologies and business needs evolve.']
-      ].map(([i, t, d]) => `<article class="card"><div class="card__icon">${i}</div><h3>${t}</h3><p class="muted">${d}</p></article>`).join('')}</div>`
+      ].map(([, t, d], index) => `<article class="card"><div class="card__icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#${['idea', 'people', 'shield', 'workflow', 'chart'][index]}"></use></svg></div><h3>${t}</h3><p class="muted">${d}</p></article>`).join('')}</div>`
     })
   },
 
@@ -225,7 +225,7 @@ const PAGES = [
     title: 'Solution Accelerators', eyebrow: 'Insights',
     lead: 'Packaged assessments, sprints and frameworks that get measurable results moving quickly.',
     body: () => sec({
-      eyebrow: 'Offers and assets', title: 'Start fast with proven building blocks',
+      eyebrow: 'Offers and assets', title: 'Start with practical building blocks',
       intro: 'Each accelerator is scoped to match your readiness and budget, and can be combined into a larger roadmap.',
       inner: `<div class="grid grid--3">${[
         ['&#129504;', 'AI Readiness Assessment', 'Assess data, processes and governance to identify and prioritize generative AI use cases.'],
@@ -237,7 +237,7 @@ const PAGES = [
         ['&#128179;', 'Licensing Optimization Review', 'Review current licensing and align it with how your teams actually work.'],
         ['&#129517;', 'Discovery and Assessment Framework', 'Reusable templates that accelerate stakeholder alignment and solution design.'],
         ['&#128257;', 'Advisory and Optimization Retainer', 'Ongoing advisory and continuous improvement after go-live.']
-      ].map(([i, t, d]) => `<article class="card"><div class="card__icon">${i}</div><h3>${t}</h3><p class="muted">${d}</p></article>`).join('')}</div>`
+      ].map(([, t, d], index) => `<article class="card"><div class="card__icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#${['ai', 'workflow', 'roadmap', 'people', 'shield', 'chart', 'cloud', 'target', 'spark'][index]}"></use></svg></div><h3>${t}</h3><p class="muted">${d}</p></article>`).join('')}</div>`
     }) + sec({
       eyebrow: 'Typical journey', title: 'How accelerators fit together', cls: 'section--alt', inner: steps()
     })
@@ -277,6 +277,47 @@ const PAGES = [
         </div>
       </div>
     </section>`
+  },
+  {
+    group: 'Explore', path: '/about', label: 'About DILT', icon: '',
+    desc: 'Our purpose and approach',
+    title: 'Technology in service of your goals', eyebrow: 'About DILT',
+    lead: 'We help organizations turn business challenges into practical technology solutions.',
+    body: () => [
+      sec({ eyebrow: 'Our purpose', title: 'Make technology useful', intro: 'We bring together strategic consulting, AI, automation and implementation to help organizations work better.' }),
+      sec({ eyebrow: 'Our direction', title: 'What guides us', cls: 'section--alt', inner: minis([
+        ['Mission', 'Help organizations transform the way they work through consulting and intelligent technology.'],
+        ['Vision', 'Be a trusted technology transformation partner for productive, agile and future-ready businesses.'],
+        ['Values', 'Innovation, client success, integrity, practical excellence and continuous improvement.'],
+        ['Our approach', 'Start with the business problem, design for governance and help teams adopt what we build.']
+      ]) })
+    ].join('')
+  },
+  {
+    group: 'Explore', path: '/how-we-work', label: 'How we work', icon: '',
+    desc: 'Engagements and delivery',
+    title: 'A practical path from assessment to adoption', eyebrow: 'How we work',
+    lead: 'Start with your priorities, then agree on a scope that fits your organization.',
+    body: () => [
+      sec({ eyebrow: 'Engagement options', title: 'Choose a starting point', intro: 'Scope, timing and fees for further work are agreed before an engagement begins.', inner: minis([
+        ['Free AI readiness assessment', 'Discuss your goals, current environment and possible AI opportunities with our team.'],
+        ['Implementation sprint', 'Define a focused use case, delivery scope and success measures before building a solution.'],
+        ['Ongoing advisory', 'Agree on support for governance, adoption and optimization as your needs evolve.']
+      ], 3) }),
+      sec({ eyebrow: 'Delivery', title: 'From discovery to continuous improvement', cls: 'section--alt', inner: steps() })
+    ].join('')
+  },
+  {
+    group: 'Explore', path: '/industries', label: 'Industries', icon: '',
+    desc: 'Use cases for your sector',
+    title: 'Technology shaped around your industry', eyebrow: 'Industries',
+    lead: 'Explore potential use cases for AI and automation. These are examples, not claims of completed projects.',
+    body: () => sec({ eyebrow: 'Potential use cases', title: 'Start with the work that matters', inner: minis([
+      ['Banking and fintech', 'Support policy discovery, internal service requests and approval workflows with appropriate human oversight.'],
+      ['Public sector', 'Improve document routing, knowledge access and visibility into administrative processes.'],
+      ['Healthcare', 'Explore administrative workflows and knowledge access while accounting for sensitive information and applicable requirements.'],
+      ['Oil and gas', 'Organize operational documentation and streamline internal reporting and approvals.']
+    ]) })
   }
 ];
 

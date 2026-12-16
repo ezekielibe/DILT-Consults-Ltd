@@ -148,7 +148,12 @@ toggle.addEventListener('click', () => {
   const open = links.classList.toggle('open');
   toggle.setAttribute('aria-expanded', open);
 });
-links.addEventListener('click', e => { if (e.target.closest('a')) links.classList.remove('open'); });
+links.addEventListener('click', e => {
+  if (e.target.closest('a')) {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+});
 
 // Navigation dropdowns
 const dds = [...document.querySelectorAll('.dd')];
@@ -198,10 +203,16 @@ const form = document.getElementById('contactForm');
 const status = document.getElementById('formStatus');
 
 if (form) {
-fetch('/api/services').then(r => r.json()).then(list => {
+fetch('/api/services').then(r => {
+  if (!r.ok) throw new Error('Could not load services');
+  return r.json();
+}).then(list => {
   const select = form.elements.service;
   select.append(new Option('Select a service', ''));
   list.forEach(s => select.append(new Option(s, s)));
+}).catch(() => {
+  status.classList.add('fail');
+  status.textContent = 'Could not load services. Please refresh the page or email hello@diltconsults.com.';
 });
 
 form.addEventListener('submit', async e => {
